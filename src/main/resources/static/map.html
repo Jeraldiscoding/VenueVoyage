@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-page="map">
+<head>
+  <meta charset="UTF-8">
+  <title>VenueVoyage • Map Explorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <div id="particles-js"></div>
+
+  <!-- Sidebar navigation -->
+  <aside class="sidebar">
+    <div class="sb-brand"><span>VV</span></div>
+    <nav class="sb-nav">
+      <a href="index.html" title="Home">🏠</a>
+      <a href="map.html" class="active" title="Map">🗺️</a>
+      <a href="myEvents.html" title="My Events">⭐</a>
+      <a href="settings.html" title="Settings">⚙️</a>
+      <a href="login.html" title="Login">🔒</a>
+    </nav>
+  </aside>
+
+  <!-- Main application -->
+  <div class="app">
+    <h1 class="section-title">Map Explorer</h1>
+    <p class="meta">
+      Click “Details” from the Dashboard to explore carparks (300 m) and nearby MRT/Bus stops (500 m).
+    </p>
+
+    <div class="map-container">
+      <!-- Interactive map -->
+      <div id="map"></div>
+
+      <!-- Fancy info panel -->
+      <aside id="infoPanel" class="info-panel fancy">
+        <div class="panel-header">
+          <h2 id="infoTitle">Event Details</h2>
+          <button id="closePanel" class="panel-close">✕</button>
+        </div>
+        <div id="infoBody" class="info-body">
+          Select an event from the Dashboard to view details here.
+        </div>
+      </aside>
+
+      <!-- Toggle button for mobile -->
+      <button id="openPanel" class="panel-toggle">☰ Details</button>
+    </div>
+  </div>
+</body>
+</html>

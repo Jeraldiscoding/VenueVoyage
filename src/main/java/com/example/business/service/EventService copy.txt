@@ -1,0 +1,137 @@
+package com.example.business.service;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import com.example.business.entity.Event;
+import com.example.business.entity.Location;
+import com.example.business.entity.TrafficData;
+import com.example.business.entity.TransportLoad;
+import com.example.business.model.EventConditionsModel;
+import com.example.business.model.EventModel;
+import com.example.business.model.LocationModel;
+import com.example.business.model.TrafficDataModel;
+import com.example.business.model.TransportLoadModel;
+import com.example.data.DAO.EventDAO;
+import com.example.data.DAO.TrafficDataDAO;
+import com.example.data.DAO.TransportDAO;
+
+public class EventService {
+    private final EventDAO eventDAO;
+    private final TransportDAO transportDAO;
+    private final TrafficDataDAO trafficDataDAO;
+
+    public EventService() {
+        this.eventDAO = new EventDAO();
+        this.transportDAO = new TransportDAO();
+        this.trafficDataDAO = new TrafficDataDAO();
+    }
+    
+    /**
+     * Fetch events that are filtered by name, type, date, or location.
+     * @param name
+     * @param type
+     * @param date
+     * @param location
+     * @return Event
+     */
+    public List<Event> getEvents(String name, String type, String date, LocationModel location) {
+        List<Event> events = eventDAO.findAll();
+
+        if (type != null && !type.isBlank()) {
+            events = eventDAO.findByType(type);
+        } else if (name != null && !name.isBlank()) {
+            events = eventDAO.findByName(name);
+        } else if (date != null && !date.isBlank()) {
+            try {
+                LocalDate localDate = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE);
+                LocalDateTime startOfDay = localDate.atStartOfDay();
+                LocalDateTime endOfDay = localDate.atTime(23, 59, 59);
+                events = eventDAO.findByDateRange(startOfDay, endOfDay);
+            } catch (Exception e) {
+                System.out.println("Invalid date format: " + date);
+            }
+        } else if (location != null) {
+            Location entityLoc = new Location(location.getLatitude(), location.getLongitude());
+            events = eventDAO.findNearLocation(entityLoc, 10.0);
+        }
+
+        return events;
+    }
+    
+
+    /**
+     * Fetch an event's details by event ID.
+     * @param eventId
+     * @return An event's details
+     */
+    public Event getEventDetails(String eventId) {
+        if (eventId == null || eventId.isBlank()) {
+            return null;
+        }
+        return eventDAO.findById(eventId);
+    }
+
+    /**
+     * Fetch real time conditions for an event.
+     * @param event
+     * @return Event's conditions
+     */
+    public EventConditionsModel getEventConditions(EventModel event) {
+        if (event == null || event.getEventId() == null) {
+            return null;
+        }
+
+        EventConditionsModel conditions = new EventConditionsModel();
+        conditions.setConditionsId("cond-" + event.getEventId());
+        conditions.setEventId(event.getEventId());
+        conditions.setTimestamp(LocalDateTime.now());
+
+        //transport load
+        //TransportDAO returns List<TransportLoad> (entities, not model)
+        List<TransportLoad> allLoads = transportDAO.findAll();
+
+        //include the TransportLoad objects directly in the TransportLoadModel list
+        TransportLoadModel loadModel = new TransportLoadModel();
+        loadModel.setTransportLoads(allLoads);
+        loadModel.setTimestamp(LocalDateTime.now());
+
+        conditions.setPublicTransportLoadList(List.of(loadModel));
+
+        //traffic data
+        List<TrafficData> nearbyTraffic = new ArrayList<>();
+        if (event.getLocation() != null) {
+            //convert location model to entity
+            Location loc = new Location(
+                    event.getLocation().getLatitude(),
+                    event.getLocation().getLongitude()
+            );
+            TrafficDataDAO trafficDAO = new TrafficDataDAO();
+            nearbyTraffic = trafficDAO.findNearLocation(loc, 2.0); // 2 km radius
+        }
+        // convert entity TrafficData → model TrafficDataModel
+        List<TrafficDataModel> trafficModels = nearbyTraffic.stream().map(entity -> {
+            TrafficDataModel model = new TrafficDataModel();
+            model.setDataId(entity.getDataId());
+            model.setAverageSpeed(entity.getAverageSpeedKmh());
+            model.setExpectedTravelTime(entity.getExpectedTravelTimeMinutes());
+            model.setTimestamp(entity.getTimestamp());
+
+            // convert enum to readable string
+            model.setCongestionLevel(entity.getCongestionLevel() != null
+                    ? entity.getCongestionLevel().name()
+                    : "UNKNOWN");
+
+            return model;
+        }).collect(Collectors.toList());
+
+        conditions.setTrafficDataList(trafficModels);
+
+
+        return conditions;
+    }
+}

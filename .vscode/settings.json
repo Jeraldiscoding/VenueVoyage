@@ -1,0 +1,13 @@
+{
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "sqltools.useNodeRuntime": true,
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "name": "AppDB",
+            "database": "${workspaceFolder:venuevoyage}/src/main/java/com/example/data/app.db"
+        }
+    ],
+    "java.compile.nullAnalysis.mode": "automatic"
+}

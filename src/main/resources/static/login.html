@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" data-page="login">
+<head>
+  <meta charset="UTF-8">
+  <title>VenueVoyage • Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- Soft waves background -->
+  <div class="auth-bg"></div>
+  <div id="particles-js"></div>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1 class="auth-title">Welcome back to VenueVoyage</h1>
+      <form id="loginForm" class="auth-row">
+        <input class="input" type="text" id="loginUser" placeholder="Username (try admin)" required>
+        <input class="input" type="password" id="loginPass" placeholder="Password (try 1234)" required>
+        <button class="button" type="submit">Sign in</button>
+      </form>
+      <div id="loginMsg" class="meta" style="margin-top:10px;"></div>
+      <div class="auth-footer">
+        <a href="signUp.html">Create an account</a>
+        <a href="index.html">Skip for now →</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

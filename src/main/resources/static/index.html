@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-page="home">
+<head>
+  <meta charset="UTF-8" />
+  <title>VenueVoyage • Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div id="particles-js"></div>
+
+  <aside class="sidebar">
+    <div class="sb-brand"><span>VV</span></div>
+    <nav class="sb-nav">
+      <a href="index.html" class="active" title="Home">🏠</a>
+      <a href="map.html" title="Map">🗺️</a>
+      <a href="myEvents.html" title="My Events">⭐</a>
+      <a href="settings.html" title="Settings">⚙️</a>
+      <a href="login.html" title="Login">🔒</a>
+    </nav>
+  </aside>
+
+  <div class="app">
+    <h1 class="section-title">Event Dashboard</h1>
+    <p class="meta">Use ⭐ to add/remove events. Click “Details” to open on the Map.</p>
+
+    <section class="two-col" style="margin-top:16px;">
+      <!-- Left: map -->
+      <article class="card map-wrap">
+        <div id="mapHome"></div>
+      </article>
+
+      <!-- Right: search & list -->
+      <article class="card card--column">
+        <div class="search-row">
+          <input
+            id="searchInput"
+            class="input"
+            placeholder="Search events, venues, locations…"
+            aria-label="Search events"
+          />
+          <button id="clearFilters" class="button" type="button">Clear</button>
+        </div>
+        <div id="filterChips" class="chip-row" aria-label="Filter events by type"></div>
+        <div class="list-meta">
+          <div id="resultCount" class="meta">0 result(s)</div>
+          <div id="guestHint" class="meta meta--hint">⭐ Save events even without logging in.</div>
+        </div>
+        <div id="eventList" class="event-list" role="list" aria-live="polite"></div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>

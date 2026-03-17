@@ -1,0 +1,3 @@
+#ignore compiled java classes and build outputs
+/target/
+/*.class

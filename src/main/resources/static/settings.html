@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-page="settings">
+<head>
+  <meta charset="UTF-8">
+  <title>VenueVoyage • Settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div id="particles-js"></div>
+  <aside class="sidebar">
+    <div class="sb-brand"><span>VV</span></div>
+    <nav class="sb-nav">
+      <a href="index.html" title="Home">🏠</a>
+      <a href="map.html" title="Map">🗺️</a>
+      <a href="myEvents.html" title="My Events">⭐</a>
+      <a href="settings.html" class="active" title="Settings">⚙️</a>
+      <a href="login.html" title="Login">🔒</a>
+    </nav>
+  </aside>
+
+  <div class="app">
+    <h1 class="section-title">Settings & Legend</h1>
+
+    <div class="card">
+      <h3>Legend (standardized colors)</h3>
+      <ul>
+        <li style="display:flex;align-items:center;gap:10px;">
+          <span aria-hidden="true" style="font-size:18px;">🚇</span>
+          <span>MRT overlays highlight the closest stations.</span>
+        </li>
+        <li style="display:flex;align-items:center;gap:10px;">
+          <span aria-hidden="true" style="font-size:18px;">🚌</span>
+          <span>Bus overlays mark nearby stops within 500 m.</span>
+        </li>
+        <li style="display:flex;flex-direction:column;gap:6px;">
+          <span style="font-weight:600;color:#1f2937;">Carpark availability</span>
+          <span style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(134,239,172,0.12);padding:6px 12px;border-radius:12px;">
+              <span style="width:12px;height:12px;border-radius:50%;background:var(--color-carpark);box-shadow:0 0 0 2px rgba(60,177,121,0.25);"></span>
+              <span style="display:flex;flex-direction:column;line-height:1.2;">
+                <strong style="color:#166534;font-size:12px;">Open</strong>
+                <span style="color:#065f46;font-size:11px;">50+ lots left</span>
+              </span>
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(240,179,90,0.14);padding:6px 12px;border-radius:12px;">
+              <span style="width:12px;height:12px;border-radius:50%;background:var(--color-carpark-warn);box-shadow:0 0 0 2px rgba(240,179,90,0.25);"></span>
+              <span style="display:flex;flex-direction:column;line-height:1.2;">
+                <strong style="color:#b97324;font-size:12px;">Busy</strong>
+                <span style="color:#92400e;font-size:11px;">Under 50 lots</span>
+              </span>
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(71,85,105,0.14);padding:6px 12px;border-radius:12px;">
+              <span style="width:12px;height:12px;border-radius:50%;background:var(--color-carpark-bad);box-shadow:0 0 0 2px rgba(71,85,105,0.25);"></span>
+              <span style="display:flex;flex-direction:column;line-height:1.2;">
+                <strong style="color:#0f172a;font-size:12px;">Full</strong>
+                <span style="color:#1f2937;font-size:11px;">0 lots remaining</span>
+              </span>
+            </span>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h3>Visuals</h3>
+      <label><input type="checkbox" id="toggleDark"> Dark Mode</label><br><br>
+      <div style="display:grid;gap:12px;max-width:560px;">
+        <div><label>Particle Count <input type="range" id="pCount" min="40" max="220" value="120"></label></div>
+        <div><label>Particle Size <input type="range" id="pSize" min="2" max="8" value="4.5" step="0.5"></label></div>
+        <div><label>Particle Speed <input type="range" id="pSpeed" min="0.2" max="2.0" value="0.9" step="0.1"></label></div>
+        <button id="applyVisuals" class="button">Apply & Reload</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

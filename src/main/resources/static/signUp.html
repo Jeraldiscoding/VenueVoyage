@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" data-page="signup">
+<head>
+  <meta charset="UTF-8">
+  <title>VenueVoyage • Sign Up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="auth-bg"></div>
+  <div id="particles-js"></div>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1 class="auth-title">Create your account</h1>
+      <form id="signupForm" class="auth-row">
+        <input class="input" type="text" id="suUser" placeholder="Username" required>
+        <input class="input" type="email" id="suEmail" placeholder="Email" required>
+        <input class="input" type="password" id="suPass" placeholder="Password" required>
+        <button class="button" type="submit">Sign up</button>
+      </form>
+      <div id="signupMsg" class="meta" style="margin-top:10px;"></div>
+      <div class="auth-footer">
+        <a href="login.html">Already have an account?</a>
+        <a href="index.html">Back to home</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
